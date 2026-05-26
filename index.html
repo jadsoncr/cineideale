@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cine Ideale — Posicionamento Estratégico</title>
+  <meta name="description" content="Documento de posicionamento cultural, urbano e experiencial — Cine Ideale, Centro do Rio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-soft: #E8D5A0;
+      --ink: #141210;
+      --ink-soft: #2A2520;
+      --paper: #FAF7F2;
+      --paper-2: #F0EBE3;
+      --text: #1A1614;
+      --text-soft: #5C534A;
+      --line: rgba(26, 22, 20, 0.1);
+      --radius: 12px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+      --read: min(42rem, 100%);
+      --page: min(68rem, 100% - 2rem);
+      --sidebar: 15rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 100%; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* —— Layout consultoria —— */
+    .shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+    }
+    @media (min-width: 960px) {
+      .shell { grid-template-columns: var(--sidebar) 1fr; }
+    }
+
+  .journey {
+      display: none;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 2rem 1.25rem;
+      background: var(--ink);
+      border-right: 1px solid rgba(201, 168, 76, 0.15);
+      overflow-y: auto;
+    }
+    @media (min-width: 960px) { .journey { display: flex; flex-direction: column; } }
+
+    .journey-brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold-soft);
+      margin-bottom: 0.25rem;
+    }
+    .journey-type {
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.4);
+      line-height: 1.4;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+    .journey ol { list-style: none; flex: 1; }
+    .journey li { margin-bottom: 0.15rem; }
+    .journey a {
+      display: block;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.8125rem;
+      color: rgba(250, 247, 242, 0.55);
+      line-height: 1.35;
+      transition: background 0.15s, color 0.15s;
+    }
+    .journey a:hover { background: rgba(201, 168, 76, 0.1); color: var(--gold-soft); }
+    .journey a .step-num {
+      display: block;
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.15rem;
+    }
+
+    .main { min-width: 0; }
+
+    /* —— Capítulos —— */
+    .chapter {
+      padding: clamp(3rem, 8vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .chapter--dark {
+      background: var(--ink);
+      color: #FAF7F2;
+      border-bottom-color: rgba(255,255,255,0.06);
+    }
+    .chapter--accent { background: var(--paper-2); }
+    .chapter-inner { max-width: var(--page); margin: 0 auto; }
+
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .chapter--dark .kicker { color: var(--gold-soft); }
+
+    .headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin-bottom: 1.25rem;
+    }
+    .chapter--dark .headline { color: #FAF7F2; }
+    .headline em { font-style: italic; color: var(--gold); }
+    .chapter--dark .headline em { color: var(--gold-soft); }
+
+    .lead {
+      font-size: clamp(1.125rem, 2.5vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--text-soft);
+      max-width: var(--read);
+      margin-bottom: 2rem;
+    }
+    .chapter--dark .lead { color: rgba(250, 247, 242, 0.65); }
+
+    /* Uma ideia = um bloco de destaque */
+    .insight {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      max-width: var(--read);
+      margin: 2rem 0;
+    }
+    .chapter--dark .insight {
+      background: var(--ink-soft);
+      border-color: rgba(201, 168, 76, 0.25);
+      border-left-color: var(--gold);
+    }
+    .insight p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .chapter--dark .insight p { color: #FAF7F2; }
+
+    .insight-label {
+      font-family: var(--font-sans);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      font-style: normal;
+    }
+
+    .manifesto {
+      max-width: var(--read);
+      margin-top: 1.5rem;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid rgba(250, 247, 242, 0.1);
+    }
+    .manifesto p {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.55;
+      color: rgba(250, 247, 242, 0.85);
+    }
+    .doc-about {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(250, 247, 242, 0.1);
+      max-width: var(--read);
+    }
+    @media (min-width: 560px) { .doc-about { grid-template-columns: repeat(3, 1fr); } }
+    .doc-about-item {
+      padding: 1rem;
+      background: rgba(250, 247, 242, 0.04);
+      border-radius: 8px;
+      border: 1px solid rgba(250, 247, 242, 0.08);
+    }
+    .doc-about-item h2 {
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 0.4rem;
+    }
+    .doc-about-item p {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: rgba(250, 247, 242, 0.5);
+      font-family: var(--font-sans);
+      font-style: normal;
+    }
+
+    /* Navegação mobile (apresentação online) */
+    .nav-mobile {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.65rem 1rem;
+      background: var(--ink);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-mobile::-webkit-scrollbar { display: none; }
+    @media (min-width: 960px) { .nav-mobile { display: none; } }
+    .nav-mobile a {
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: rgba(250, 247, 242, 0.55);
+      padding: 0.4rem 0.65rem;
+      border-radius: 100px;
+      border: 1px solid rgba(250, 247, 242, 0.12);
+    }
+    .nav-mobile a:hover { color: var(--gold-soft); border-color: rgba(201, 168, 76, 0.4); }
+
+    /* Entregas */
+    .deliverables { margin-top: 3rem; }
+    .deliverables-head {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 0.5rem;
+    }
+    .deliverables-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 1.85rem);
+      color: #FAF7F2;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .deliverables-lead {
+      font-size: 1rem;
+      color: rgba(250, 247, 242, 0.55);
+      max-width: 36rem;
+      line-height: 1.55;
+      margin-bottom: 1.75rem;
+    }
+    .deliverables-scope {
+      font-size: 0.9375rem;
+      color: rgba(250, 247, 242, 0.45);
+      padding: 1rem 1.25rem;
+      background: rgba(250, 247, 242, 0.04);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--gold);
+      margin-bottom: 1.75rem;
+      line-height: 1.55;
+    }
+    .deliverables-scope strong { color: rgba(250, 247, 242, 0.75); font-weight: 500; }
+    .steps {
+      display: grid;
+      gap: 0.75rem;
+    }
+    @media (min-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    .step-card {
+      background: rgba(250, 247, 242, 0.06);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .step-card .step-n {
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .step-card strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--gold-soft);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .step-card span { font-size: 0.875rem; color: rgba(250, 247, 242, 0.55); line-height: 1.5; display: block; }
+    .step-card .step-for {
+      margin-top: 0.65rem;
+      font-size: 0.8125rem;
+      color: rgba(250, 247, 242, 0.38);
+      font-style: italic;
+    }
+
+    /* Contraste Acha vs Real */
+    .shift {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 640px) { .shift { grid-template-columns: 1fr 1.4fr; } }
+    .shift-box {
+      padding: 1.75rem;
+      border-radius: var(--radius);
+    }
+    .shift-box--old {
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+    .shift-box--new {
+      background: var(--ink);
+      color: #FAF7F2;
+    }
+    .shift-label {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+    .shift-list { list-style: none; font-size: 1rem; color: var(--text-soft); }
+    .shift-list li { padding: 0.35rem 0; }
+    .shift-list li::before { content: '— '; opacity: 0.4; }
+    .shift-statement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .shift-statement strong { color: var(--gold-soft); font-weight: 600; }
+
+    /* Funil cognitivo — 4 cartões */
+    .chain {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 700px) {
+      .chain { grid-template-columns: repeat(4, 1fr); }
+    }
+    .chain-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      position: relative;
+    }
+    .chain-card--result {
+      background: var(--ink);
+      border-color: transparent;
+      color: #FAF7F2;
+    }
+    .chain-card h3 {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .chain-card--result h3 { color: var(--gold-soft); }
+    .chain-card ul { list-style: none; font-size: 0.9375rem; line-height: 1.5; color: var(--text-soft); }
+    .chain-card--result ul { color: rgba(250,247,242,0.85); font-family: var(--font-serif); font-size: 1.05rem; font-style: italic; }
+    @media (min-width: 700px) {
+      .chain-card:not(:last-child)::after {
+        content: '→';
+        position: absolute;
+        right: -0.65rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gold);
+        font-size: 1rem;
+        z-index: 1;
+      }
+    }
+
+    /* Pilares — acordeão */
+    .pilares-intro { max-width: var(--read); margin-bottom: 2rem; color: var(--text-soft); }
+    .pilar-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .pilar-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .pilar-item[open] { border-color: rgba(201, 168, 76, 0.4); box-shadow: 0 4px 24px rgba(26,22,20,0.06); }
+    .pilar-item summary {
+      cursor: pointer;
+      padding: 1.15rem 1.35rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .pilar-item summary::-webkit-details-marker { display: none; }
+    .pilar-num {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      color: rgba(201, 168, 76, 0.35);
+      line-height: 1;
+      min-width: 2rem;
+    }
+    .pilar-item[open] .pilar-num { color: var(--gold); }
+    .pilar-title-wrap { flex: 1; }
+    .pilar-title {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--text);
+      display: block;
+    }
+    .pilar-tagline {
+      font-size: 0.875rem;
+      color: var(--text-soft);
+      display: block;
+      margin-top: 0.15rem;
+    }
+    .pilar-chevron {
+      font-size: 1.25rem;
+      color: var(--text-soft);
+      transition: transform 0.2s;
+    }
+    .pilar-item[open] .pilar-chevron { transform: rotate(90deg); color: var(--gold); }
+    .pilar-body {
+      padding: 0 1.35rem 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .pilar-flow {
+      display: grid;
+      gap: 1rem;
+      padding-top: 1.25rem;
+    }
+    @media (min-width: 640px) { .pilar-flow { grid-template-columns: repeat(3, 1fr); } }
+    .pilar-step h4 {
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .pilar-step p { font-size: 0.9375rem; line-height: 1.5; color: var(--text-soft); }
+    .pilar-step--dor p { font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--text); }
+    .pilar-legal {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--paper-2);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+    .pilar-legal strong { color: var(--text); font-weight: 500; }
+    .pilar-legal::before {
+      content: 'Enquadramento institucional';
+      display: block;
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Clímax */
+    .climax-block {
+      text-align: center;
+      padding: clamp(3rem, 10vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+      background: linear-gradient(180deg, var(--ink) 0%, #0d0b0a 100%);
+      color: #FAF7F2;
+    }
+    .climax-block .headline { max-width: none; margin-left: auto; margin-right: auto; }
+    .climax-block .lead { margin-left: auto; margin-right: auto; text-align: center; }
+
+    /* Digital — matriz clara */
+    .matrix {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 640px) { .matrix { grid-template-columns: 1fr 1fr; } }
+    .matrix-col {
+      padding: 1.75rem;
+      border-radius: var(--radius);
+    }
+    .matrix-col--no { background: #EDE8E0; }
+    .matrix-col--yes { background: var(--ink); color: #FAF7F2; }
+    .matrix-col h3 {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0.75;
+    }
+    .matrix-col ul { list-style: none; }
+    .matrix-col li {
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .matrix-col--yes li { border-bottom-color: rgba(255,255,255,0.08); }
+    .matrix-col li:last-child { border-bottom: none; }
+    .matrix-col--no li::before { content: '×'; color: #a08060; font-weight: 700; }
+    .matrix-col--yes li::before { content: '◆'; color: var(--gold); font-size: 0.5rem; margin-top: 0.45rem; }
+
+    .principles {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 560px) { .principles { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+    .principle {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .principle h4 { font-size: 0.9375rem; font-weight: 500; margin-bottom: 0.35rem; }
+    .principle p { font-size: 0.875rem; color: var(--text-soft); line-height: 1.5; }
+
+    /* Incentivos — cards legíveis */
+    .inc-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 560px) { .inc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .inc-grid { grid-template-columns: repeat(3, 1fr); } }
+    .inc-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .inc-tier { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
+    .inc-name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.25; }
+    .inc-narr { font-size: 0.9375rem; color: var(--text-soft); font-style: italic; margin-bottom: 0.75rem; line-height: 1.45; }
+    .inc-legal { font-size: 0.8125rem; color: var(--text-soft); line-height: 1.5; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+
+    /* Futuro */
+    .vision-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .vision-tags span {
+      font-size: 0.9375rem;
+      padding: 0.65rem 1.1rem;
+      background: var(--ink);
+      color: rgba(250,247,242,0.9);
+      border-radius: 100px;
+    }
+
+    .closing-quote {
+      margin-top: 3rem;
+      padding: 2.5rem;
+      text-align: center;
+      background: var(--ink);
+      border-radius: var(--radius);
+      color: #FAF7F2;
+    }
+    .closing-quote blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-style: italic;
+      line-height: 1.4;
+      max-width: 22ch;
+      margin: 0 auto;
+    }
+    .closing-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-style: normal;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250,247,242,0.4);
+    }
+
+    .footer-note {
+      padding: 2rem clamp(1.25rem, 4vw, 3rem) 3rem;
+      font-size: 0.8125rem;
+      color: var(--text-soft);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    @media print {
+      .journey, .nav-mobile { display: none; }
+      .pilar-item { break-inside: avoid; }
+      .pilar-item[open] summary ~ * { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <aside class="journey" aria-label="Sumário">
+      <p class="journey-brand">Cine Ideale</p>
+      <p class="journey-type">Posicionamento cultural, urbano e experiencial</p>
+      <ol>
+        <li><a href="#cap-1"><span class="step-num">01</span> Tese</a></li>
+        <li><a href="#cap-2"><span class="step-num">02</span> O que é</a></li>
+        <li><a href="#cap-3"><span class="step-num">03</span> Mercado</a></li>
+        <li><a href="#cap-4"><span class="step-num">04</span> Pilares</a></li>
+        <li><a href="#cap-5"><span class="step-num">05</span> Posicionamento</a></li>
+        <li><a href="#cap-6"><span class="step-num">06</span> Digital</a></li>
+        <li><a href="#cap-7"><span class="step-num">07</span> Incentivos</a></li>
+        <li><a href="#cap-8"><span class="step-num">08</span> Futuro</a></li>
+      </ol>
+    </aside>
+
+    <div class="main">
+      <nav class="nav-mobile" aria-label="Navegação">
+        <a href="#cap-1">Tese</a>
+        <a href="#cap-2">O que é</a>
+        <a href="#cap-3">Mercado</a>
+        <a href="#cap-4">Pilares</a>
+        <a href="#cap-5">Posicionamento</a>
+        <a href="#cap-6">Digital</a>
+        <a href="#cap-7">Incentivos</a>
+        <a href="#cap-8">Futuro</a>
+      </nav>
+
+      <!-- CAP 1 — TESE -->
+      <section class="chapter chapter--dark" id="cap-1">
+        <div class="chapter-inner">
+          <p class="kicker">Posicionamento estratégico · Maio 2026</p>
+          <h1 class="headline">Cine <em>Ideale</em></h1>
+          <p class="lead">Um ativo de revitalização urbana no Centro do Rio — patrimônio histórico, experiência imersiva e economia criativa reunidos em um único endereço.</p>
+
+          <div class="insight">
+            <p class="insight-label">Tese estratégica</p>
+            <p>Infraestrutura cultural experiencial de revitalização urbana.</p>
+          </div>
+
+          <div class="manifesto">
+            <p>O Cine Ideale não é apenas um empreendimento gastronômico ou cultural. É uma infraestrutura que muda a forma como o projeto se posiciona perante mercado, investidores e poder público.</p>
+          </div>
+
+          <div class="doc-about" aria-label="Sobre este documento">
+            <div class="doc-about-item">
+              <h2>O que é</h2>
+              <p>Diagnóstico estratégico e posicionamento do Cine Ideale como ativo cultural e urbano no Centro do Rio.</p>
+            </div>
+            <div class="doc-about-item">
+              <h2>Como usar</h2>
+              <p>Navegue pelos 8 capítulos no menu. Na seção Pilares, clique em cada item para ver o detalhamento.</p>
+            </div>
+            <div class="doc-about-item">
+              <h2>O que vem depois</h2>
+              <p>No capítulo Futuro, as quatro entregas que materializam esta estratégia em documentos e apresentações.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 2 — O QUE É -->
+      <section class="chapter" id="cap-2">
+        <div class="chapter-inner">
+          <p class="kicker">Reposicionamento</p>
+          <h2 class="headline">O que vocês <em>realmente</em> criaram</h2>
+          <p class="lead">O mercado enxerga categorias antigas. A estratégia exige uma categoria nova.</p>
+
+          <div class="shift">
+            <div class="shift-box shift-box--old">
+              <p class="shift-label">Percepção comum</p>
+              <ul class="shift-list">
+                <li>Restaurante</li>
+                <li>Cinema</li>
+                <li>Bar</li>
+                <li>Espaço cultural</li>
+              </ul>
+            </div>
+            <div class="shift-box shift-box--new">
+              <p class="shift-label">Realidade estratégica</p>
+              <p class="shift-statement"><strong>Infraestrutura cultural experiencial</strong> de revitalização urbana — patrimônio vivo, difícil de copiar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 3 — DORES -->
+      <section class="chapter chapter--accent" id="cap-3">
+        <div class="chapter-inner">
+          <p class="kicker">Leitura de mercado</p>
+          <h2 class="headline">O mercado <em>precisa</em> disso</h2>
+          <p class="lead">Três tensões convergem no Centro. O projeto responde às três ao mesmo tempo.</p>
+
+          <div class="chain">
+            <div class="chain-card">
+              <h3>Urbano</h3>
+              <ul>
+                <li>Centro esvaziado</li>
+                <li>Patrimônio parado</li>
+                <li>Noite sem permanência</li>
+              </ul>
+            </div>
+            <div class="chain-card">
+              <h3>Cultural</h3>
+              <ul>
+                <li>Experiência superficial</li>
+                <li>Sem pertencimento</li>
+                <li>Convivência pobre</li>
+              </ul>
+            </div>
+            <div class="chain-card">
+              <h3>Mercado</h3>
+              <ul>
+                <li>Gastronomia saturada</li>
+                <li>Venues genéricos</li>
+                <li>Entretenimento repetido</li>
+              </ul>
+            </div>
+            <div class="chain-card chain-card--result">
+              <h3>Cine Ideale</h3>
+              <ul>
+                <li>Patrimônio vivo</li>
+                <li>Experiência imersiva</li>
+                <li>Polo cultural premium</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 4 — PILARES -->
+      <section class="chapter" id="cap-4">
+        <div class="chapter-inner">
+          <p class="kicker">Arquitetura estratégica · 8 pilares</p>
+          <h2 class="headline">Como o ativo se <em>sustenta</em></h2>
+          <p class="pilares-intro">Oito dimensões sustentam o posicionamento. Explore cada uma para ver contexto de mercado, resposta do projeto e aderência institucional.</p>
+
+          <div class="pilar-list">
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">01</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Revitalização Urbana</span>
+                  <span class="pilar-tagline">Âncora do Centro histórico</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"O Centro esvazia à noite."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Âncora cultural noturna com operação híbrida.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Infraestrutura de revitalização — não imóvel comercial.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Reviver Centro</strong> · <strong>Reviver Cultural</strong> — IPTU, ISS, subsídio reforma (até R$ 192 mil) + auxílio operacional.</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">02</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Patrimônio Vivo</span>
+                  <span class="pilar-tagline">Pertencimento contemporâneo</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Patrimônio estático, desconectado das novas gerações."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Experiência viva — Belle Époque reinterpretada.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>De nostalgia a pertencimento cultural carioca.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Rouanet Art. 18</strong> · <strong>IPHAN</strong> · Lei Estadual RJ — patrimônio e acervo (até 3% ICMS).</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">03</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Experiência Imersiva</span>
+                  <span class="pilar-tagline">Experiential hospitality global</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Rio sem destino experiencial premium cinematográfico."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Immersive dining, holografia, Tavola Ideale.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Referência nacional — não entretenimento genérico.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Rouanet</strong> (cênicas · audiovisual) · <strong>ISS Municipal</strong> — até 20% para patrocinadores.</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">04</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Operação Híbrida</span>
+                  <span class="pilar-tagline">Ecossistema contínuo</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Cultura depende de picos — sem caixa previsível."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>7 formatos de receita, horário estendido.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Centro cultural contínuo — não restaurante eventual.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Reviver Cultural</strong> (noturno · 30 meses) · enquadramento ISS como Centro Cultural.</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">05</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Tavola Ideale</span>
+                  <span class="pilar-tagline">Ícone de marca</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Marcas sem objeto simbólico reconhecível."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Ritual coletivo — mesa monumental, assinatura visual.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Instalação artística permanente, não mobiliário.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Rouanet</strong> artes visuais · <strong>ISS</strong> design · Lei Estadual artes plásticas.</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">06</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Gastronomia Narrativa</span>
+                  <span class="pilar-tagline">Veículo cultural</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Gastronomia premium sem narrativa que sustente ticket."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Ítalo-brasileira como identidade histórica carioca.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Categoria cultural — única lei estadual com gastronomia.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Lei RJ 7.035/2015</strong> — triple track: ICMS + Rouanet + ISS.</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">07</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Plataforma de Marcas</span>
+                  <span class="pilar-tagline">Venue premium</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Luxo sem venue cultural legítimo no Centro."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Ativações com lastro simbólico e institucional.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Patrocínio cultural — não aluguel de salão.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Rouanet</strong> até 4% IR · <strong>ICMS</strong> 3% · <strong>ISS</strong> 20%.</p>
+              </div>
+            </details>
+
+            <details class="pilar-item">
+              <summary>
+                <span class="pilar-num">08</span>
+                <span class="pilar-title-wrap">
+                  <span class="pilar-title">Tecnologia + Patrimônio</span>
+                  <span class="pilar-tagline">Diferenciação internacional</span>
+                </span>
+                <span class="pilar-chevron" aria-hidden="true">›</span>
+              </summary>
+              <div class="pilar-body">
+                <div class="pilar-flow">
+                  <div class="pilar-step pilar-step--dor"><h4>Contexto</h4><p>"Patrimônio e inovação raramente na mesma narrativa."</p></div>
+                  <div class="pilar-step"><h4>Solução</h4><p>Holografia sobre bem tombado — audiovisual + preservação.</p></div>
+                  <div class="pilar-step"><h4>Posicionamento</h4><p>Patrimônio futurista — mídia espontânea com lastro.</p></div>
+                </div>
+                <p class="pilar-legal"><strong>Rouanet</strong> audiovisual · <strong>ISS</strong> transmídia (R$ 76 mi/2024) · Lei Estadual cinema.</p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 5 — CLÍMAX -->
+      <section class="climax-block" id="cap-5">
+        <p class="kicker">Posicionamento central</p>
+        <h2 class="headline">O maior ativo não é a holografia.<br>Nem a gastronomia.<br>Nem a arquitetura.</h2>
+        <p class="lead">É a <strong style="color:var(--gold-soft)">legitimidade histórica</strong> com <strong style="color:var(--gold-soft)">experiência contemporânea</strong> — rara e impossível de copiar rápido.</p>
+        <div class="insight" style="margin:2.5rem auto 0; text-align:left;">
+          <p class="insight-label">Captação e institucionalização</p>
+          <p>O Cine Ideale não pede incentivo. É o projeto que os programas de cultura, turismo e revitalização urbana estavam esperando.</p>
+        </div>
+      </section>
+
+      <!-- CAP 6 — DIGITAL -->
+      <section class="chapter" id="cap-6">
+        <div class="chapter-inner">
+          <p class="kicker">Tradução estratégica</p>
+          <h2 class="headline">Como o projeto deve <em>parecer</em></h2>
+          <p class="lead">O digital materializa a tese — não cria hype. Cada post deve poder assinar: patrimônio vivo no Centro.</p>
+
+          <div class="matrix">
+            <div class="matrix-col matrix-col--no">
+              <h3>Não pode parecer</h3>
+              <ul>
+                <li>Restaurante instagramável</li>
+                <li>Casa noturna / bar hype</li>
+                <li>Tendência vazia</li>
+                <li>Promoção de prato</li>
+              </ul>
+            </div>
+            <div class="matrix-col matrix-col--yes">
+              <h3>Precisa parecer</h3>
+              <ul>
+                <li>Patrimônio vivo</li>
+                <li>Luxo cultural</li>
+                <li>Experiência cinematográfica</li>
+                <li>Ícone do novo Centro</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="principles">
+            <div class="principle"><h4>Tom</h4><p>Sóbrio, editorial, atemporal. Patrimônio e cidade — nunca urgência comercial.</p></div>
+            <div class="principle"><h4>Visual</h4><p>Arquitetura, luz baixa, arquivo histórico. Sem filtros saturados nem prato em destaque.</p></div>
+            <div class="principle"><h4>Conteúdo</h4><p>Restauração, artistas, urbanismo, Tavola como ritual — não cardápio.</p></div>
+            <div class="principle"><h4>Canais</h4><p>Instagram e site como museu vivo; LinkedIn para captação; imprensa cultural como alavanca.</p></div>
+            <div class="principle"><h4>Busca</h4><p>"Revitalização Centro Rio", "patrimônio experiencial" — não "melhor restaurante".</p></div>
+            <div class="principle"><h4>Métrica</h4><p>Menção tier A e leads institucionais — não vanity metrics.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 7 — INCENTIVOS -->
+      <section class="chapter chapter--accent" id="cap-7">
+        <div class="chapter-inner">
+          <p class="kicker">Institucionalização</p>
+          <h2 class="headline">Narrativa por <em>esfera</em></h2>
+          <p class="lead">Cada mecanismo de incentivo se alinha a uma narrativa que o projeto já sustenta — federal, estadual, municipal e turismo.</p>
+
+          <div class="inc-grid">
+            <div class="inc-card">
+              <p class="inc-tier">Federal</p>
+              <p class="inc-name">Lei Rouanet</p>
+              <p class="inc-narr">Preservação · Patrimônio vivo · Democratização do acesso</p>
+              <p class="inc-legal">Até 4% IR (PJ) · Art. 18 patrimônio · R$ 3,41 bi em 2025</p>
+            </div>
+            <div class="inc-card">
+              <p class="inc-tier">Federal</p>
+              <p class="inc-name">IPHAN / PRONAC</p>
+              <p class="inc-narr">Tombamento como prioridade e credibilidade técnica</p>
+              <p class="inc-legal">PAC Cidades Históricas · parecer facilitado</p>
+            </div>
+            <div class="inc-card">
+              <p class="inc-tier">Estadual RJ</p>
+              <p class="inc-name">Lei 7.035 / 8.266</p>
+              <p class="inc-narr">Gastronomia e patrimônio como cultura — categoria exclusiva</p>
+              <p class="inc-legal">Até 3% ICMS · R$ 263 mi em 2025</p>
+            </div>
+            <div class="inc-card">
+              <p class="inc-tier">Municipal</p>
+              <p class="inc-name">Lei do ISS</p>
+              <p class="inc-narr">Centro cultural · Patrocínio local imediato</p>
+              <p class="inc-legal">Até 20% ISS · R$ 76,2 mi em 2024</p>
+            </div>
+            <div class="inc-card">
+              <p class="inc-tier">Municipal</p>
+              <p class="inc-name">Reviver Centro</p>
+              <p class="inc-narr">Reativação urbana · Ocupação qualificada</p>
+              <p class="inc-legal">IPTU · ISS · ITBI — LC 229/2021</p>
+            </div>
+            <div class="inc-card">
+              <p class="inc-tier">Turismo</p>
+              <p class="inc-name">Embratur / Cultural</p>
+              <p class="inc-narr">Destino premium · Patrimônio experiencial</p>
+              <p class="inc-legal">Roteiros e programas de destino nacional</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAP 8 — FUTURO -->
+      <section class="chapter chapter--dark" id="cap-8">
+        <div class="chapter-inner">
+          <p class="kicker">Visão de futuro</p>
+          <h2 class="headline">O que isso pode <em>virar</em></h2>
+          <p class="lead">O posicionamento precisa ser construído agora — não depois da inauguração.</p>
+
+          <div class="vision-tags">
+            <span>Símbolo do novo Centro</span>
+            <span>Case de revitalização urbana</span>
+            <span>Experiential hospitality BR</span>
+            <span>Ativo cultural premium</span>
+            <span>Destino turístico-cultural</span>
+          </div>
+
+          <div class="closing-quote">
+            <blockquote>Não estamos abrindo um negócio. Estamos construindo um marco cultural.</blockquote>
+            <cite>Cine Ideale · Centro do Rio</cite>
+          </div>
+
+          <div class="deliverables">
+            <p class="deliverables-head">Continuidade do trabalho</p>
+            <h3 class="deliverables-title">O que vocês recebem a seguir</h3>
+            <p class="deliverables-lead">Este documento apresenta o diagnóstico e o posicionamento. As entregas abaixo materializam a estratégia em ferramentas que o Cine Ideale usa com investidores, órgãos públicos, imprensa e equipe.</p>
+            <p class="deliverables-scope"><strong>Escopo desta consultoria:</strong> construção de posicionamento cultural, urbano e experiencial — a percepção de valor do empreendimento. Não inclui operação de redes sociais, design de peças avulsas nem campanhas promocionais.</p>
+
+            <div class="steps">
+              <div class="step-card">
+                <p class="step-n">Entrega 01</p>
+                <strong>Narrativa institucional unificada</strong>
+                <span>Um documento-âncora com a história do projeto, a tese estratégica e o discurso para cada público — investidor, poder público, imprensa e visitante.</span>
+                <span class="step-for">Para: alinhar sócios, equipe e parceiros numa mesma leitura do projeto.</span>
+              </div>
+              <div class="step-card">
+                <p class="step-n">Entrega 02</p>
+                <strong>Apresentação executiva (17 blocos)</strong>
+                <span>Deck estruturado com este conteúdo — da tese aos pilares, posicionamento digital, incentivos e visão de futuro — pronto para reuniões e captação.</span>
+                <span class="step-for">Para: apresentar o Cine Ideale com autoridade em qualquer mesa.</span>
+              </div>
+              <div class="step-card">
+                <p class="step-n">Entrega 03</p>
+                <strong>Mapa dos 8 pilares estratégicos</strong>
+                <span>Hierarquia visual de cada dimensão do ativo — contexto de mercado, resposta do projeto, posicionamento e aderência a programas de incentivo.</span>
+                <span class="step-for">Para: saber qual argumento usar com cada interlocutor.</span>
+              </div>
+              <div class="step-card">
+                <p class="step-n">Entrega 04</p>
+                <strong>Matriz mercado × incentivos × digital</strong>
+                <span>Tabela que conecta cada tensão de mercado à lei correspondente e à diretriz de comunicação — uma única lógica do urbano à captação.</span>
+                <span class="step-for">Para: institucionalizar e comunicar com coerência desde a abertura.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">Cine Ideale LTDA · Maio 2026 · Documento confidencial · Material de posicionamento estratégico. Enquadramentos legais indicativos — sujeitos a validação jurídica e aprovação nos órgãos competentes.</p>
+
+    </div>
+  </div>
+</body>
+</html>
